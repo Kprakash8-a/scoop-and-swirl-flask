@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoop & Swirl Ice Cream</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+       <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="active">Menu</a>
+            <a href="{{ url_for('explore') }}">Builder</a>
+            <a href="{{ url_for('contact') }}">Location</a>
+            <a href="{{ url_for('admin_orders') }}">Orders</a>
+        </nav>
+        <div class="badge">Freshly Churned Daily</div>
+        <h1>Scoop & Swirl</h1>
+        <p>Handcrafted ice cream made with real fruit, rich cocoa, and crunchy waffle cones.</p>
+
+        <div class="menu-list">
+            <h3>Today's Flavors</h3>
+            <ul>
+                {% for name, info in flavors.items() %}
+                <li class="flavor-row">
+                    <svg class="flavor-img" viewBox="0 0 100 100">
+                        <rect width="100" height="100" fill="#fff0f5"/>
+                        <polygon points="36,52 64,52 50,92" fill="#e0a96d"/>
+                        <circle cx="50" cy="40" r="22" fill="{{ info.color }}"/>
+                        <circle cx="43" cy="34" r="6" fill="#ffffff" opacity="0.35"/>
+                    </svg>
+                    <div class="flavor-details">
+                        <span class="flavor-name">{{ name }}</span>
+                        <small class="flavor-desc">{{ info.desc }}</small>
+                    </div>
+                    <strong class="flavor-price">₹{{ info.price }}</strong>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a href="{{ url_for('explore') }}" class="btn">Build Your Sundae</a>
+
+        {% if recent_orders %}
+        <div class="orders-section">
+            <h3>Recent Orders</h3>
+            {% for item in recent_orders %}
+            <div class="order-item">
+                <div class="order-top">
+                    <strong>{{ item.customer }}</strong>
+                    <span>₹{{ item.total }}</span>
+                </div>
+                <small>{{ item.scoops }}x {{ item.flavor }} ({{ item.holder }}) • {{ item.time }}</small>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

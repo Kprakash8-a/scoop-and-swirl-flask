@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Us - Scoop & Swirl</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+       <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="active">Menu</a>
+            <a href="{{ url_for('explore') }}">Builder</a>
+            <a href="{{ url_for('contact') }}">Location</a>
+            <a href="{{ url_for('admin_orders') }}">Orders</a>
+        </nav>
+
+        <div class="badge">Bengaluru Flagship</div>
+        <h1>Visit Scoop & Swirl</h1>
+        <p>Drop by for freshly churned scoops, warm waffle cones, and late-night sundaes.</p>
+
+        <div class="info-box">
+            <div class="info-row">
+                <strong>Address</strong>
+                <span>502 Block B, Sirivinayaka higlands, Chikkalasandra, Bengaluru, Karnataka 560061</span>
+            </div>
+            <div class="info-row">
+                <strong>Opening Hours</strong>
+                <span>Mon – Sun: 11:00 AM – 11:30 PM</span>
+            </div>
+            <div class="info-row">
+                <strong>Phone & Orders</strong>
+                <span>+91 8147783513</span>
+            </div>
+        </div>
+
+        <a href="https://google.com" target="_blank" class="btn">Open in Google Maps</a>
+        <div class="orders-section" style="text-align: center;">
+            <h3>Scan to Share Our Menu</h3>
+            <img src="{{ url_for('static', filename='scoop_swirl_qr.png') }}"
+                 alt="Scoop & Swirl QR Code"
+                 style="width: 150px; height: 150px; border-radius: 12px; border: 2px solid #f8bbd0; margin-top: 0.5rem;">
+        </div>
+
+        <div class="orders-section">
+            <h3>Send Us a Note</h3>
+            {% if sent %}
+            <div class="result-box">
+                <p>Thanks, <strong>{{ sender_name }}</strong>! Our Indiranagar store team received your message.</p>
+            </div>
+            {% endif %}
+            <form method="POST" class="form-group">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="text" name="message" placeholder="Ask about custom party tubs or flavors..." required>
+                <button type="submit" class="btn secondary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
